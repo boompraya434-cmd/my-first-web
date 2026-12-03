@@ -4,7 +4,24 @@
 
     // สร้าง controller ซึ่งจะเชื่อมต่อฐานข้อมูลและเรียก model นักศึกษา
     $controller = new studentController();
+    $action = $_GET['action'] ?? 'index';
+    
+    switch($action){
+        case 'index':
+            $controller->index();
+            break;
+        case 'create':
+            $controller->create();
+            break;
+        case 'store':
+            // รับข้อมูลจากฟอร์ม create แล้วบันทึกลงฐานข้อมูล
+            $controller->store();
+            break;
+        case 'delete':
+            // รับรหัสนักศึกษาจากปุ่มลบแล้วลบรายการนั้น
+            $controller->delete();
+            break;
+    }
 
-    // เรียก index เพื่อดึงข้อมูลนักศึกษาและแสดง view
-    $controller->index();
+    
 ?>

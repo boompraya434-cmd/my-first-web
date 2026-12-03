@@ -3,9 +3,9 @@
     require_once __DIR__ . '/../config/database.php';
     require_once __DIR__ . '/../model/student.php';
 
-    // รับคำขอหน้า student และประสานงานระหว่าง model กับ view
+    // class รับคำขอหน้า student และประสานงานระหว่าง model กับ view
     class studentController {
-        // model ที่ใช้ค้นหารายชื่อนักศึกษา
+        // Attribute model ที่ใช้ค้นหารายชื่อนักศึกษา
         private Student $students;
 
         public function __construct()
@@ -16,12 +16,40 @@
 
             $this->students = new student($db);
         }
-
+        //Method index() ดึงรายชื่อทั้งหมด แล้วส่งตัวแปร $student ให้ view แสดงผล
         public function index(): void {
             // ดึงรายชื่อทั้งหมด แล้วส่งตัวแปร $student ให้ view แสดงผล
             $student = $this->students->getAll();
             // โหลด template ของหน้ารายชื่อนักศึกษา
             require __DIR__ . '/../views/student/index.php';
+        }
+
+        public function create(): void {
+            // โหลด template ของหน้าเพิ่มนักศึกษา
+            require __DIR__ . '/../views/student/create.php';
+        }
+
+        public function store(): void {
+           $id = trim($_POST['id']?? '');
+           $stdname = trim($_POST['stdname']?? '');
+           $major = trim($_POST['major']?? '');
+           $tel = trim($_POST['tel']?? '');
+
+           if($id === '' || $stdname === '' || $major === '' || $tel === ''){
+                exit('กรุณากรอกข้อมูลให้ครบ');
+           }
+            $this-> students->create($id,$stdname, $major, $tel);
+            header('Location: index.php');
+        }
+
+        public function delete(): void{
+            $id = (int)($_POST['id']?? 0);
+            if($id <= 0){
+                exit('รหัสนักศึกษาที่ส่งมาผิดพลาด');
+            }
+            $this->students->delete($id);
+            header('Location: index.php');
+            exit;
         }
     }
 ?>

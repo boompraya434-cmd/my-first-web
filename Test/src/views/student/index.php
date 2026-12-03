@@ -1,7 +1,6 @@
 <?php
     // รับรายการจาก controller; ถ้าไม่มีข้อมูลให้ใช้รายการว่างแทน
     $students = $student ?? [];
-
     // Escape ข้อความก่อนใส่ HTML เพื่อไม่ให้ค่าจากฐานข้อมูลกลายเป็น markup
     $escape = static function ($value): string {
         return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
@@ -314,6 +313,67 @@
                 padding-left: 18px;
             }
         }
+        .add-student-wrapper {
+            display: flex;
+            justify-content: flex-end;
+            padding: 20px 26px 0;
+        }
+
+        .add-student-link {
+            text-decoration: none;
+        }
+
+        .btn-add {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 11px 20px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 650;
+            font-family: inherit;
+            cursor: pointer;
+            box-shadow: 0 5px 14px rgba(79, 70, 229, 0.22);
+            transition: all 0.2s ease;
+        }
+
+        .btn-add:hover {
+            background: linear-gradient(135deg, #4f46e5, #4338ca);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn-add:active {
+            transform: translateY(0);
+            box-shadow: 0 3px 8px rgba(79, 70, 229, 0.2);
+        }
+
+        .btn-add:focus-visible {
+            outline: 3px solid rgba(99, 102, 241, 0.35);
+            outline-offset: 3px;
+        }
+
+        .btn-danger {
+            padding: 8px 14px;
+            border: 0;
+            border-radius: 8px;
+            background: #dc3545;
+            color: #fff;
+            cursor: pointer;
+            font: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            transition: background-color 160ms ease, transform 160ms ease;
+        }
+
+        .btn-danger:hover {
+            background: #bb2d3b;
+            transform: translateY(-1px);
+        }
 
         @media (prefers-reduced-motion: reduce) {
             *,
@@ -346,7 +406,14 @@
                 <span>นักศึกษาทั้งหมด</span>
             </div>
         </section>
-
+        <a class="add-student-link" href="index.php?action=create">
+            <div class="add-student-wrapper">
+                <button type="button" class="btn-add">
+                    <span>＋</span>
+                        เพิ่มนักศึกษา
+                </button>
+            </div>
+        </a>
         <div class="section-stack">
             <section class="data-card" aria-labelledby="students-title">
                 <div class="card-heading">
@@ -361,12 +428,13 @@
                                 <th scope="col">รหัสนักศึกษา</th>
                                 <th scope="col">ชื่อ-นามสกุล</th>
                                 <th scope="col">เบอร์โทรศัพท์</th>
+                                <th scope="col">จัดการ</th>
                             </tr>
                         </thead>
                         <tbody>
                             <?php if ($students === []): ?>
                                 <tr>
-                                    <td class="empty-state" colspan="4">
+                                    <td class="empty-state" colspan="5">
                                         <strong>ยังไม่มีข้อมูลนักศึกษา</strong>
                                         เมื่อมีข้อมูลในระบบ รายชื่อจะแสดงที่นี่
                                     </td>
@@ -378,6 +446,12 @@
                                         <td><?= $escape($row['id'] ?? '') ?></td>
                                         <td class="student-name"><?= $escape($row['stdname'] ?? '') ?></td>
                                         <td><?= $escape($row['tel'] ?? '') ?></td>
+                                        <td>
+                                            <form action="index.php?action=delete" method="post" onsubmit="return confirm('คุณแน่ใจหรือไม่ว่าต้องการลบข้อมูลนักศึกษานี้?');">
+                                                <input type="hidden" name="id" value="<?= $escape($row['id'] ?? '') ?>">
+                                                <button type="submit" class="btn-danger">ลบ</button>
+                                            </form>
+                                        </td>
                                     </tr>
                                 <?php endforeach; ?>
                             <?php endif; ?>
