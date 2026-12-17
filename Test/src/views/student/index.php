@@ -447,8 +447,12 @@
                                         <td class="student-name"><?= $escape($row['stdname'] ?? '') ?></td>
                                         <td><?= $escape($row['tel'] ?? '') ?></td>
                                         <td>
+                                        <div class="col-12 col-md-6 col-lg-4">
+                                            <a href="index.php?action=edit&id=<?= (int) $row['id'] ?>"><button class="btn btn-warning btn-sm">แก้ไข</button></a>
+                                        </div>
+
                                             <form action="index.php?action=delete" method="post" onsubmit="return confirm('คุณแน่ใจหรือไม่ว่าต้องการลบข้อมูลนักศึกษานี้?');">
-                                                <input type="hidden" name="id" value="<?= $escape($row['id'] ?? '') ?>">
+                                                <input type="hidden" name="id" value="<?= (int) $row['id'] ?>">
                                                 <button type="submit" class="btn-danger">ลบ</button>
                                             </form>
                                         </td>

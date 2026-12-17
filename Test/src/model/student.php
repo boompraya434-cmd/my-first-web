@@ -9,7 +9,7 @@
             $this->conn = $db;
         }
 
-        // Method อ่านแถวทั้งหมดจากตาราง students แล้วคืนเป็น associative arrays
+        // READ อ่านนักศึกษาทั้งหมด แล้วคืนเป็น associative arrays
         public function getAll(): array{
             $sql = 'SELECT * FROM students';
             // prepare เตรียมคำสั่ง SQL ก่อน execute
@@ -20,6 +20,7 @@
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
         }
 
+        // CREATE เพิ่มนักศึกษาใหม่ลงฐานข้อมูล
         public function create(
             string $id,
             string $stdname,
@@ -36,6 +37,7 @@
             ]);
         }
 
+        // DELETE ลบข้อมูลนักศึกษาที่ระบุด้วยรหัสนักศึกษา
         public function delete(int $id): bool{
             $sql = 'DELETE FROM students WHERE id = :id';
             $stmt = $this->conn->prepare($sql);
@@ -44,5 +46,35 @@
             ]);
         }
         
+        // READ อ่านนักศึกษาที่ระบุด้วยรหัสนักศึกษา แล้วคืนเป็น associative array หรือ false ถ้าไม่พบ
+        public function getById(int $id): array|false {
+            $sql = 'SELECT * FROM students
+            WHERE id = :id';
+            $stmt = $this->conn->prepare($sql);
+            $stmt->execute([
+                'id' => $id
+            ]);
+            return $stmt->fetch();
+        }
+
+        public function update(
+            int $id,
+            string $stdname,
+            string $major,
+            string $tel
+            ): bool {
+            $sql = 'UPDATE students 
+                    SET stdname = :stdname, 
+                        major = :major, 
+                        tel = :tel 
+                    WHERE id = :id';
+            $stmt = $this->conn->prepare($sql);
+            return $stmt->execute([
+                'id' => $id,
+                'stdname' => $stdname,
+                'major' => $major,
+                'tel' => $tel
+            ]);
+        }
     }
 ?>

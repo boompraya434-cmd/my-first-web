@@ -51,5 +51,38 @@
             header('Location: index.php');
             exit;
         }
+
+        public function edit() : void {
+            $id = (int) ($_GET['id'] ?? 0);
+            $student = $this->students->getById($id);
+            if(!$student){
+                http_response_code(404);
+                exit('Student not found');
+            }
+            require __DIR__ . '/../views/student/edit.php';
+        }
+
+        public function update() :void{
+            $this->checkPost();
+            $id = (int) ($_POST['id'] ?? 0);
+            $stdname = trim($_POST['stdname'] ?? '');
+            $major = trim($_POST['major'] ?? '');
+            $tel = trim($_POST['tel'] ?? '');
+
+            if($id <= 0 || $stdname === '' || $major === '' || $tel === ''){
+                exit('ข้อมูลไม่ถูกต้อง');
+            }
+
+            $this->students->update($id, $stdname, $major, $tel);
+            header('Location: index.php');
+            exit;
+        }
+
+        private function checkPost(): void{
+            if($_SERVER['REQUEST_METHOD'] !== 'POST'){
+                http_response_code(405);
+                exit('Method Not Allowed');
+            }
+        }
     }
 ?>
