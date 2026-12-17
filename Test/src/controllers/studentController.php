@@ -63,6 +63,7 @@
         }
 
         public function update() :void{
+            //$this->checkPost();
             $this->checkPost();
             $id = (int) ($_POST['id'] ?? 0);
             $stdname = trim($_POST['stdname'] ?? '');
@@ -82,6 +83,14 @@
             if($_SERVER['REQUEST_METHOD'] !== 'POST'){
                 http_response_code(405);
                 exit('Method Not Allowed');
+            }
+
+            if(!hash_equals(
+                $_SESSION['_csrf_token'],
+                $_POST['csrf_token'] ?? ''
+            )){
+                http_response_code(403);
+                exit('Invalid CSRF token');
             }
         }
     }
