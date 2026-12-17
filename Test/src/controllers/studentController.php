@@ -59,6 +59,10 @@
                 http_response_code(404);
                 exit('Student not found');
             }
+            if (session_status() !== PHP_SESSION_ACTIVE) {
+                session_start();
+            }
+            $_SESSION['_csrf_token'] = bin2hex(random_bytes(32));
             require __DIR__ . '/../views/student/edit.php';
         }
 
@@ -85,8 +89,12 @@
                 exit('Method Not Allowed');
             }
 
+            if (session_status() !== PHP_SESSION_ACTIVE) {
+                session_start();
+            }
+
             if(!hash_equals(
-                $_SESSION['_csrf_token'],
+                $_SESSION['_csrf_token'] ?? '',
                 $_POST['csrf_token'] ?? ''
             )){
                 http_response_code(403);

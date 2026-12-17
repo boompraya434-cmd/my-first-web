@@ -1,4 +1,8 @@
 <?php
+    if (session_status() !== PHP_SESSION_ACTIVE) {
+        session_start();
+    }
+
     // โหลด controller สำหรับแสดงข้อมูลนักศึกษา
     require_once __DIR__ . '/controllers/studentController.php';
 
@@ -20,6 +24,12 @@
         case 'delete':
             // รับรหัสนักศึกษาจากปุ่มลบแล้วลบรายการนั้น
             $controller->delete();
+            break;
+        case 'edit':
+            $controller->edit();
+            break;
+        case 'update':
+            $controller->update();
             break;
     }
 
